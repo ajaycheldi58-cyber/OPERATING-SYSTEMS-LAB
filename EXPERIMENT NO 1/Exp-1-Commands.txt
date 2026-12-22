@@ -1,0 +1,62 @@
+OPERATING SYSTEMS LAB
+EXPERIMENT 1 – LINUX COMMANDS AND FILE SYSTEM NAVIGATION
+
+Run these commands one by one in the Ubuntu terminal.
+
+1. DIRECTORY NAVIGATION
+pwd
+ls
+ls -l
+
+2. FILE AND DIRECTORY OPERATIONS
+mkdir TestFolder
+touch file1.txt
+echo "Operating Systems Lab" > file1.txt
+cp file1.txt file2.txt
+cat file1.txt
+cat file2.txt
+mv file2.txt renamed.txt
+ls -l
+rm renamed.txt
+rmdir TestFolder
+ls -l
+
+3. VIEWING FILE CONTENTS
+cat file1.txt
+more file1.txt
+head file1.txt
+tail file1.txt
+(Press q to exit more.)
+
+4. DATE, CALENDAR AND USER INFORMATION
+date
+cal
+who
+whoami
+
+5. MISCELLANEOUS COMMANDS
+echo "Welcome to Operating Systems Lab"
+history
+wc -l file1.txt
+sort file1.txt
+
+6. SEARCHING
+grep "Operating" file1.txt
+find . -name "file1.txt"
+
+7. OUTPUT REDIRECTION AND PIPES
+echo "Linux Operating System" > output.txt
+cat output.txt
+echo "Shell scripting practice" >> output.txt
+cat output.txt
+ls -l | grep ".txt"
+
+8. MANUAL PAGE
+man ls
+(Press q to exit the manual page.)
+
+NOTES
+- Run commands in the order shown where later commands use files created earlier.
+- If TestFolder or renamed.txt already exists from an earlier run, inspect it before repeating the creation commands.
+
+END OF EXPERIMENT 1 COMMAND NOTES
