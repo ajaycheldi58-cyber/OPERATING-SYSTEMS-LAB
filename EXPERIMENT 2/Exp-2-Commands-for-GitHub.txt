@@ -1,0 +1,166 @@
+OPERATING SYSTEMS LAB
+EXPERIMENT 2 – FILE PERMISSIONS, PROCESS COMMANDS AND SHELL SCRIPTING
+
+Run these commands one by one in the Ubuntu terminal.
+
+1. FILE PERMISSIONS
+touch permission.txt
+ls -l permission.txt
+chmod 755 permission.txt
+ls -l permission.txt
+chmod 644 permission.txt
+ls -l permission.txt
+
+Display the current permission mask:
+umask
+umask -S
+
+Observe different umask values:
+umask 022
+touch sample022.txt
+mkdir Folder022
+ls -l sample022.txt
+ls -ld Folder022
+
+umask 077
+touch sample077.txt
+mkdir Folder077
+ls -l sample077.txt
+ls -ld Folder077
+
+Restore the usual mask:
+umask 022
+
+Change ownership (replace USER and GROUP with valid names):
+sudo chown USER:GROUP permission.txt
+
+2. PROCESS MANAGEMENT
+ps
+ps -ef
+top
+(Press q to quit top.)
+
+Start a background process:
+sleep 300 &
+jobs
+ps
+
+Terminate it using its actual process ID:
+kill PID
+
+3. JOB CONTROL
+sleep 300
+(Press Ctrl+Z to suspend.)
+jobs
+bg %1
+jobs
+fg %1
+(Press Ctrl+C to terminate. Check the job number with jobs; it may not be %1.)
+
+4. BASIC SHELL SCRIPTING
+
+Create hello.sh:
+nano hello.sh
+
+Enter:
+#!/bin/bash
+echo "Welcome to Operating Systems Lab"
+
+Save with Ctrl+O, Enter, then Ctrl+X.
+Run:
+chmod +x hello.sh
+./hello.sh
+
+Create variables.sh:
+nano variables.sh
+
+Enter:
+#!/bin/bash
+name="Operating Systems Lab"
+echo "$name"
+
+Save and run:
+chmod +x variables.sh
+./variables.sh
+
+Create check.sh:
+nano check.sh
+
+Enter:
+#!/bin/bash
+number=10
+if [ "$number" -gt 0 ]; then
+    echo "Positive number"
+else
+    echo "Not a positive number"
+fi
+
+Save and run:
+chmod +x check.sh
+./check.sh
+
+Create loop.sh:
+nano loop.sh
+
+Enter:
+#!/bin/bash
+for i in 1 2 3 4 5
+do
+    echo "$i"
+done
+
+Save and run:
+chmod +x loop.sh
+./loop.sh
+
+5. FILE-MANAGEMENT AUTOMATION
+
+Create sample files:
+mkdir -p Source
+touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+
+Create file_management.sh:
+nano file_management.sh
+
+Enter:
+#!/bin/bash
+
+source="Source"
+backup="Backup"
+count=0
+
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+
+echo "Total files copied: $count"
+
+Save and run:
+chmod +x file_management.sh
+./file_management.sh
+
+Verify:
+ls Backup
+ls Source
+
+IMPORTANT
+- Replace PID with the actual process ID.
+- Replace USER and GROUP with valid Linux account and group names.
+- Put the script contents inside their corresponding .sh files; do not paste the script body directly as terminal commands.
+- Check whether files and folders already exist before repeating creation commands.
+
+END OF EXPERIMENT 2 COMMAND NOTES
